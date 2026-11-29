@@ -1,0 +1,14 @@
+{
+  "name": "opensilk-skills",
+  "description": "OpenSilk Agent Skills for business applications.",
+  "owner": { "name": "hoanganh8389", "url": "https://github.com/hoanganh8389" },
+  "plugins": [
+    {
+      "name": "opensilk-skills",
+      "source": "./",
+      "description": "Build ERP, POS, CRM, inventory and accounting on OpenSilk: opensilk-start, opensilk-init, opensilk-crm, opensilk-accounting, opensilk-erp.",
+      "category": "development",
+      "tags": ["erp", "crm", "accounting", "business-apps"]
+    }
+  ]
+}

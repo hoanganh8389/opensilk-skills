@@ -1,0 +1,14 @@
+{
+  "name": "opensilk-skills",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Agent skills for business applications on OpenSilk, for Claude Code, Cursor, Codex and Gemini CLI.",
+  "type": "module",
+  "bin": { "opensilk-skills": "./tools/install.mjs" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "install-skills": "node tools/install.mjs"
+  },
+  "engines": { "node": ">=22.12" }
+}

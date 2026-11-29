@@ -1,0 +1,16 @@
+name: CI
+on: { push: { branches: [main] }, pull_request: {} }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - name: Mirrors match their home kits
+        run: |
+          for k in agent crm accounting erp; do git clone -q --depth 1 https://github.com/hoanganh8389/opensilk-$k-kit.git ../opensilk-$k-kit; done
+          git clone -q --depth 1 https://github.com/hoanganh8389/opensilk-growth.git ../opensilk-growth
+          node ../opensilk-growth/automation/validate-skills/run.mjs --mirrors --root ..

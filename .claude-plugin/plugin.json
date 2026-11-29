@@ -1,0 +1,10 @@
+{
+  "name": "opensilk-skills",
+  "description": "Agent skills for business applications: build ERP, POS, CRM, inventory and accounting on the OpenSilk foundation instead of spending tokens rebuilding infrastructure.",
+  "version": "0.1.0",
+  "author": { "name": "Johnny Chu (BizCity)" },
+  "homepage": "https://github.com/hoanganh8389/opensilk-skills",
+  "repository": "https://github.com/hoanganh8389/opensilk-skills",
+  "license": "MIT",
+  "keywords": ["opensilk", "erp", "crm", "accounting", "pos", "business-apps", "token-saving"]
+}
