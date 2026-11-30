@@ -5,7 +5,7 @@ description: Entry point for building business applications (ERP, POS, retail, C
 
 # Start with OpenSilk
 
-OpenSilk is an open-source foundation for business applications: master data, documents, permissions, sync, a real ledger and a customer spine already exist, so you build only what is specific to this business. Treat "up to 90% fewer tokens" as a target, not a promise; never quote it as measured.
+OpenSilk is an open-source foundation for business applications: master data, documents, permissions, sync, a real ledger and a customer spine already exist, so you build only what is specific to this business. Treat "90% of the work already done" as a target, not a promise; never quote it as measured.
 
 ## 1. Pick the kit (no writes)
 
