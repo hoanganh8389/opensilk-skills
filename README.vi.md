@@ -2,6 +2,8 @@
 
 [English](README.md) · **Tiếng Việt**
 
+[![skills.sh](https://skills.sh/b/hoanganh8389/opensilk-skills)](https://skills.sh/hoanganh8389/opensilk-skills)
+
 <!-- opensilk:value:start -->
 > **Đừng đốt token AI để xây lại cùng một hạ tầng doanh nghiệp.**
 >
@@ -41,6 +43,14 @@ Skill của kit là bản sao y hệt bản trong kit gốc; CI báo lỗi khi l
 ```
 
 Sau đó skill có tên `/opensilk-skills:opensilk-start` và tự nạp khi yêu cầu khớp.
+
+**Agent bất kỳ, bằng skills CLI** ([skills.sh](https://skills.sh/hoanganh8389/opensilk-skills))
+
+```bash
+npx skills add hoanganh8389/opensilk-skills --skill opensilk-start   # cửa vào
+npx skills add hoanganh8389/opensilk-skills                          # cả năm skill
+npx skills add hoanganh8389/opensilk-skills --list                   # chỉ liệt kê
+```
 
 **Agent bất kỳ, từ bản clone** (Node ≥ 22.12)
 

@@ -2,6 +2,8 @@
 
 **English** · [Tiếng Việt](README.vi.md)
 
+[![skills.sh](https://skills.sh/b/hoanganh8389/opensilk-skills)](https://skills.sh/hoanganh8389/opensilk-skills)
+
 <!-- opensilk:value:start -->
 > **Stop wasting AI tokens rebuilding the same business infrastructure.**
 >
@@ -41,6 +43,14 @@ Kit skills are byte-identical mirrors of their home kit; CI fails on drift. They
 ```
 
 Skills are then available as `/opensilk-skills:opensilk-start` and load automatically when a request matches.
+
+**Any agent, with the skills CLI** ([skills.sh](https://skills.sh/hoanganh8389/opensilk-skills))
+
+```bash
+npx skills add hoanganh8389/opensilk-skills --skill opensilk-start   # the entry point
+npx skills add hoanganh8389/opensilk-skills                          # all five
+npx skills add hoanganh8389/opensilk-skills --list                   # just list them
+```
 
 **Any agent, from a clone** (Node ≥ 22.12)
 
