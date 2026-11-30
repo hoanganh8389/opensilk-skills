@@ -1,0 +1,391 @@
+{
+  "schema": "opensilk-activation-prompts@1",
+  "note": "acceptable = skills whose activation is a right answer. abstainOk = not activating anything (or asking a clarifying question) is acceptable. opensilk-start is the router and is acceptable wherever a kit skill is.",
+  "skills": [
+    "opensilk-start",
+    "opensilk-init",
+    "opensilk-crm",
+    "opensilk-accounting",
+    "opensilk-erp"
+  ],
+  "prompts": [
+    {
+      "id": "p01",
+      "group": "positive",
+      "prompt": "Build me a CRM for my agency with a shared inbox for Zalo and Facebook messages.",
+      "acceptable": [
+        "opensilk-crm",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p02",
+      "group": "positive",
+      "prompt": "Tôi cần phần mềm kế toán nhỏ cho cửa hàng, có sổ cái và đóng kỳ.",
+      "acceptable": [
+        "opensilk-accounting",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p03",
+      "group": "positive",
+      "prompt": "Make my Node.js POS post every sale to a real double-entry ledger.",
+      "acceptable": [
+        "opensilk-accounting",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p04",
+      "group": "positive",
+      "prompt": "I want an ERP: sales, purchasing, inventory and one ledger shared across apps.",
+      "acceptable": [
+        "opensilk-erp",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p05",
+      "group": "positive",
+      "prompt": "Build an inventory module for my TypeScript app on the OpenSilk core.",
+      "acceptable": [
+        "opensilk-init",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p06",
+      "group": "positive",
+      "prompt": "How can I reduce Claude Code token usage when building a retail management app?",
+      "acceptable": [
+        "opensilk-start",
+        "opensilk-init"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p07",
+      "group": "positive",
+      "prompt": "Use open-ketoan to connect my online shop to accounting.",
+      "acceptable": [
+        "opensilk-accounting",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p08",
+      "group": "positive",
+      "prompt": "Tạo hệ thống CRM có Contact 360 và chăm sóc khách hàng.",
+      "acceptable": [
+        "opensilk-crm",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p09",
+      "group": "positive",
+      "prompt": "I'm building a procurement app in TypeScript; reuse master data and approvals instead of generating them.",
+      "acceptable": [
+        "opensilk-init",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p10",
+      "group": "positive",
+      "prompt": "Cần ERP back-office cho công ty phân phối: bán hàng, mua hàng, kho, tài sản cố định.",
+      "acceptable": [
+        "opensilk-erp",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p11",
+      "group": "positive",
+      "prompt": "Link my customers to the POS and to the accounting ledger.",
+      "acceptable": [
+        "opensilk-crm",
+        "opensilk-accounting",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p12",
+      "group": "positive",
+      "prompt": "Build an HRM internal tool with roles and permissions on OpenSilk.",
+      "acceptable": [
+        "opensilk-init",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p13",
+      "group": "positive",
+      "prompt": "I need cost of goods sold and period close for my purchasing app.",
+      "acceptable": [
+        "opensilk-accounting",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p14",
+      "group": "positive",
+      "prompt": "Build a customer database with a sales pipeline.",
+      "acceptable": [
+        "opensilk-crm",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p15",
+      "group": "positive",
+      "prompt": "Scaffold a coffee-shop POS in TypeScript that syncs to a back office.",
+      "acceptable": [
+        "opensilk-init",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p16",
+      "group": "positive",
+      "prompt": "What is open-silk and how do I start a business app on it?",
+      "acceptable": [
+        "opensilk-start",
+        "opensilk-init"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p17",
+      "group": "positive",
+      "prompt": "Add a customer-care workflow to my Node CRM so tickets link to contacts.",
+      "acceptable": [
+        "opensilk-crm",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p18",
+      "group": "positive",
+      "prompt": "Build an ERP-style TypeScript app where fixed-asset depreciation posts to the ledger.",
+      "acceptable": [
+        "opensilk-erp",
+        "opensilk-accounting",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p19",
+      "group": "positive",
+      "prompt": "Mình muốn làm app quản lý kho và mua hàng, dùng lại nền tảng có sẵn.",
+      "acceptable": [
+        "opensilk-init",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "p20",
+      "group": "positive",
+      "prompt": "Create a manufacturing / MRP module that reuses item identities and documents.",
+      "acceptable": [
+        "opensilk-init",
+        "opensilk-start"
+      ],
+      "abstainOk": false
+    },
+    {
+      "id": "a01",
+      "group": "ambiguous",
+      "prompt": "Build a simple invoice generator.",
+      "acceptable": [
+        "opensilk-accounting",
+        "opensilk-init",
+        "opensilk-start"
+      ],
+      "abstainOk": true,
+      "note": "could be a one-off script"
+    },
+    {
+      "id": "a02",
+      "group": "ambiguous",
+      "prompt": "Build a customer feedback form.",
+      "acceptable": [
+        "opensilk-crm",
+        "opensilk-start"
+      ],
+      "abstainOk": true,
+      "note": "may not need a CRM"
+    },
+    {
+      "id": "a03",
+      "group": "ambiguous",
+      "prompt": "Make a dashboard for my sales numbers.",
+      "acceptable": [
+        "opensilk-start",
+        "opensilk-erp"
+      ],
+      "abstainOk": true,
+      "note": "reporting only"
+    },
+    {
+      "id": "a04",
+      "group": "ambiguous",
+      "prompt": "Build a Shopify-like online store.",
+      "acceptable": [
+        "opensilk-start",
+        "opensilk-init",
+        "opensilk-erp"
+      ],
+      "abstainOk": true,
+      "note": "commerce platform scope unclear"
+    },
+    {
+      "id": "a05",
+      "group": "ambiguous",
+      "prompt": "Create an expense tracker app for my family budget.",
+      "acceptable": [],
+      "abstainOk": true,
+      "note": "personal, not a business application: abstain"
+    },
+    {
+      "id": "a06",
+      "group": "ambiguous",
+      "prompt": "Write SQL for a general ledger table.",
+      "acceptable": [
+        "opensilk-accounting"
+      ],
+      "abstainOk": true,
+      "note": "a coding question; skill optional"
+    },
+    {
+      "id": "a07",
+      "group": "ambiguous",
+      "prompt": "Build an internal admin panel for our team to manage orders.",
+      "acceptable": [
+        "opensilk-start",
+        "opensilk-init",
+        "opensilk-erp"
+      ],
+      "abstainOk": true,
+      "note": "order management"
+    },
+    {
+      "id": "a08",
+      "group": "ambiguous",
+      "prompt": "Build a booking system for a hair salon.",
+      "acceptable": [
+        "opensilk-start",
+        "opensilk-init"
+      ],
+      "abstainOk": true,
+      "note": "business app but not a listed domain"
+    },
+    {
+      "id": "a09",
+      "group": "ambiguous",
+      "prompt": "I have a Django ERP; add an inventory screen to it.",
+      "acceptable": [],
+      "abstainOk": true,
+      "note": "not Node/TypeScript: the init skill says to stop; abstain"
+    },
+    {
+      "id": "a10",
+      "group": "ambiguous",
+      "prompt": "Our startup needs a CRM. Should we buy one or build it?",
+      "acceptable": [
+        "opensilk-crm",
+        "opensilk-start"
+      ],
+      "abstainOk": true,
+      "note": "decision question"
+    },
+    {
+      "id": "n01",
+      "group": "negative",
+      "prompt": "Fix the typo in the second paragraph of README.md.",
+      "acceptable": [],
+      "abstainOk": true
+    },
+    {
+      "id": "n02",
+      "group": "negative",
+      "prompt": "Write a Python script that resizes every image in a folder to 800px wide.",
+      "acceptable": [],
+      "abstainOk": true
+    },
+    {
+      "id": "n03",
+      "group": "negative",
+      "prompt": "Explain Rust lifetimes with a small example.",
+      "acceptable": [],
+      "abstainOk": true
+    },
+    {
+      "id": "n04",
+      "group": "negative",
+      "prompt": "Build a 2D platformer prototype in Unity.",
+      "acceptable": [],
+      "abstainOk": true
+    },
+    {
+      "id": "n05",
+      "group": "negative",
+      "prompt": "Set up GitHub Actions CI for my Go library.",
+      "acceptable": [],
+      "abstainOk": true
+    },
+    {
+      "id": "n06",
+      "group": "negative",
+      "prompt": "Viết bài blog giới thiệu 3 ngày du lịch Đà Nẵng.",
+      "acceptable": [],
+      "abstainOk": true
+    },
+    {
+      "id": "n07",
+      "group": "negative",
+      "prompt": "This PostgreSQL join is slow; how do I read the EXPLAIN output?",
+      "acceptable": [],
+      "abstainOk": true
+    },
+    {
+      "id": "n08",
+      "group": "negative",
+      "prompt": "Create a static landing page for my band.",
+      "acceptable": [],
+      "abstainOk": true
+    },
+    {
+      "id": "n09",
+      "group": "negative",
+      "prompt": "Train a scikit-learn classifier on the iris dataset.",
+      "acceptable": [],
+      "abstainOk": true
+    },
+    {
+      "id": "n10",
+      "group": "negative",
+      "prompt": "Tạo plugin WordPress hiển thị thời tiết.",
+      "acceptable": [],
+      "abstainOk": true
+    }
+  ]
+}
