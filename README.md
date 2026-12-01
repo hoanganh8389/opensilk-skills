@@ -9,7 +9,7 @@
 >
 > Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
 >
-> - Build business software with 90% of the work already done. Just add your business document.
+> - Start with 90% done. Just add your business document.
 > - Focus AI on your unique business logic.
 > - Own your code and your data.
 >
@@ -103,7 +103,7 @@ _Build less infrastructure. Build more business. Own your code. Own your data._
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Build business software with 90% of the work already done.**
+**Start with 90% done.**
 
 One Business Document. One App. 10 Minutes.
 
