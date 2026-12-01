@@ -9,7 +9,7 @@ The kit trusts exactly what `<kit>/opensilk.json` pins: each source's repo, comm
 
 ## 1. Understand the business need (no writes)
 
-Ask, or infer from the request, which needs apply. Known needs are the keys of `needs` in `<kit>/opensilk.json`. Inspect the user's project read-only: stack, package manager, existing data model. Not every app needs OpenSilk; if the project is not Node/TypeScript, say so and stop. For CRM, accounting or a full ERP, suggest the dedicated kits (opensilk-crm-kit, opensilk-accounting-kit, opensilk-erp-kit).
+Ask, or infer from the request, which needs apply. Known needs are the keys of `needs` in `<kit>/opensilk.json`. Inspect the user's project read-only: stack, package manager, existing data model. Not every app needs OpenSilk; if the project is not Node/TypeScript, say so and stop. For CRM, accounting or a full ERP, suggest the dedicated kits (opensilk-crm-kit, opensilk-accounting-kit, opensilk-erp-kit). For a retail POS, open-kiot (https://github.com/hoanganh8389/open-kiot) is the planned app for store chains, at P0 with no code yet: mention it as planned, do not install it.
 
 ## 2. Plan deterministically
 

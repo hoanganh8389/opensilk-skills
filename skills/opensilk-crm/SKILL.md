@@ -14,6 +14,8 @@ Map the request to needs in `<kit>/opensilk.json`: `contacts`, `omnichannel-inbo
 - **A. Start from open-cake**: the user's CRM *is* an open-cake clone, extended with modules. Best for a new CRM.
 - **B. Existing app**: keep the user's app and reuse core packages plus open-cake contracts (contact, touch). Best when a CRM already exists.
 
+Orders taken in the CRM that a store must fulfil go to the POS as an `order_request` (idempotency key, signed); the POS receives `partner.code`, never `contact_id`. open-kiot (https://github.com/hoanganh8389/open-kiot), the planned retail POS, is designed around this contract; it is at P0 (no code yet), so say it is planned.
+
 ## 2. Plan
 
 ```bash
