@@ -1,6 +1,6 @@
 ---
 name: opensilk-start
-description: Entry point for building business applications (ERP, POS, retail, CRM, inventory, purchasing, accounting, HRM, internal tools) with a coding agent while spending fewer tokens - picks the right OpenSilk kit, gets it locally, then hands over to that kit's skill. Use when the user asks to build or extend a business app, asks how to reduce Claude Code token usage on such a project, or mentions OpenSilk, open-silk, open-ketoan or open-cake.
+description: Entry point for building business applications (ERP, POS, retail, CRM, inventory, purchasing, accounting, HRM, internal tools) with a coding agent while spending fewer tokens - picks the right OpenSilk kit, gets it locally, then hands over to that kit's skill. Use when the user asks to build or extend a business app, asks how to reduce Claude Code token usage on such a project, or mentions OpenSilk, open-silk, open-ketoan, open-cake or open-kiot.
 ---
 
 # Start with OpenSilk
@@ -14,7 +14,10 @@ OpenSilk is an open-source foundation for business applications: master data, do
 | A CRM, customer database, shared inbox, customer care | opensilk-crm-kit | `opensilk-crm` |
 | Accounting, bookkeeping, or a POS / shop / CRM that must post to a ledger | opensilk-accounting-kit | `opensilk-accounting` |
 | Several connected apps: sales, purchasing, inventory, accounting, customers | opensilk-erp-kit | `opensilk-erp` |
-| Anything else on the core (POS, inventory, internal tools, a module) | opensilk-agent-kit | `opensilk-init` |
+| A retail POS for one store or a chain, with stock and a ledger | opensilk-erp-kit (need `pos`) | `opensilk-erp` |
+| Anything else on the core (inventory, internal tools, a module) | opensilk-agent-kit | `opensilk-init` |
+
+For retail, open-kiot (https://github.com/hoanganh8389/open-kiot) is the planned POS for store chains; it is at P0 (design, no code yet), so mention it as planned and do not install it.
 
 If the project is not Node.js / TypeScript, or the need is not a business application, say so and stop.
 
