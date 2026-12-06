@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { listSkills, plan, frontmatter, resolveKit, KIT_OF } from '../tools/install.mjs';
+import { listSkills, plan, frontmatter, resolveKit, KIT_OF, STANDALONE } from '../tools/install.mjs';
 
 test('every skill has valid frontmatter and a known kit or is the router', () => {
   const names = listSkills();
@@ -13,7 +13,7 @@ test('every skill has valid frontmatter and a known kit or is the router', () =>
     assert.equal(fm.name, n);
     assert.ok(fm.description.length >= 40 && fm.description.length <= 1024, n);
     assert.match(fm.description, /Use when/i, n);
-    assert.ok(n === 'opensilk-start' || KIT_OF[n], `${n} has no kit mapping`);
+    assert.ok(STANDALONE.includes(n) || KIT_OF[n], `${n} has no kit mapping`);
   }
 });
 
