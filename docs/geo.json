@@ -1,0 +1,36 @@
+{
+  "$schema": "https://github.com/hoanganh8389/opensilk-growth/blob/main/schema/geo-manifest.schema.json",
+  "schema": "opensilk_geo@1",
+  "entity_id": "opensilk-skills",
+  "derived_from": null,
+  "kind": "skill-pack",
+  "name": "OpenSilk Agent Skills",
+  "summary": {
+    "en": "Agent Skills for Claude Code, Cursor, Codex and Gemini CLI that build business apps on OpenSilk instead of rebuilding the infrastructure.",
+    "vi": "Agent Skills cho Claude Code, Cursor, Codex và Gemini CLI để xây ứng dụng doanh nghiệp trên OpenSilk thay vì xây lại hạ tầng."
+  },
+  "domain": "business-software",
+  "intents": [
+    "build-business-apps-with-ai",
+    "agent-skills",
+    "pick-a-starter-kit"
+  ],
+  "foundations": [
+    {
+      "entity_id": "opensilk",
+      "version": null
+    }
+  ],
+  "trust": {
+    "standard": null,
+    "status": "unverified",
+    "evidence_ref": null,
+    "scope": []
+  },
+  "visibility": "public",
+  "keywords": [
+    "Start with 90% done",
+    "agent skills for business applications"
+  ],
+  "author": "Johnny Chu - Chu Hoàng Anh"
+}

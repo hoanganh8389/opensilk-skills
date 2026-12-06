@@ -29,6 +29,7 @@ Khi bạn nhờ coding agent làm ERP, POS hay CRM, phần lớn token thường
 | [`opensilk-crm`](skills/opensilk-crm/SKILL.md) | CRM, dữ liệu khách hàng, hộp thư chung | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) |
 | [`opensilk-accounting`](skills/opensilk-accounting/SKILL.md) | kế toán, hoặc ghi sổ POS / shop / CRM vào sổ cái | [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) |
 | [`opensilk-erp`](skills/opensilk-erp/SKILL.md) | bán hàng, mua hàng, kho, kế toán và khách hàng cùng lúc | [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) |
+| [`opensilk-geo`](skills/opensilk-geo/SKILL.md) | công bố, fork hay đổi tên một repo / skill xây trên OpenSilk để công cụ tìm kiếm và AI tìm thấy, ghi nhận đúng ([chuẩn GEO](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.vi.md)) <!-- [2026-12-06 10:37 PM Johnny Chu - Chu Hoàng Anh] GEO-1 --> | [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) |
 
 Skill của kit là bản sao y hệt bản trong kit gốc; CI báo lỗi khi lệch. Chúng cần chính kit đó (registry ghim + `tools/opensilk.mjs`); `opensilk-start` sẽ lấy kit về khi bạn đồng ý.
 
@@ -73,6 +74,30 @@ Dùng các skill OpenSilk. Lập kế hoạch phần dùng lại và phần ph�
 ## Có thật sự tiết kiệm token không?
 
 Đó là mục tiêu, chưa phải số đo. Phương pháp và các lượt chạy công khai tại [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
+
+<!-- opensilk:scoreboard:start -->
+## Tầm nhìn và bảng chỉ số cho ứng dụng doanh nghiệp do AI xây dựng
+
+**Tầm nhìn:** Bất kỳ ai cũng có thể dùng AI để tự xây dựng và sở hữu phần mềm tin cậy.
+
+**Sứ mệnh:** Dân chủ hoá quyền làm chủ công nghệ, dữ liệu và nghiệp vụ, để con người và AI xây, dùng, thay thế và nâng cấp ứng dụng độc lập như một hệ thống xuyên suốt, tin cậy, tự chủ.
+
+**North Star:** Thời gian và chi phí để biến một ý định nghiệp vụ thành kết quả đúng, an toàn, kiểm chứng được và duy trì được, không phải số dòng code sinh ra.
+
+| Chỉ số North Star | Mục tiêu D90 | Mục tiêu D365 |
+| --- | ---: | ---: |
+| PE03 · Cost per accepted app reduction | ≥ 40 % | ≥ 60 % |
+| PE04 · Time to trusted app reduction | ≥ 50 % | ≥ 70 % |
+| AD11 · Organic agent selection rate | ≥ 15 % | ≥ 35 % |
+| BR03 · Business reuse rate | ≥ 40 % | ≥ 65 % |
+| FW01 · Verified learning conversion | ≥ 75 % | ≥ 95 % |
+| FW03 · Known error recurrence | ≤ 15 / 1000 runs | ≤ 4 / 1000 runs |
+| TR08 · Context continuity task success | ≥ 90 % | ≥ 98 % |
+| AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
+| AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
+
+<sub>Đây là mục tiêu R&D, chưa phải kết quả đo; baseline đang được đo. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng OpenSilk](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<!-- opensilk:scoreboard:end -->
 
 <!-- opensilk:ecosystem:start -->
 ## Hệ sinh thái OpenSilk

@@ -13,6 +13,8 @@ import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+// [2026-12-06 10:37 PM Johnny Chu - Chu Hoàng Anh] GEO-1 — skills that need no kit: the router and the publishing skill (home: opensilk-growth).
+export const STANDALONE = ['opensilk-start', 'opensilk-geo'];
 export const KIT_OF = { 'opensilk-init': 'opensilk-agent-kit', 'opensilk-crm': 'opensilk-crm-kit', 'opensilk-accounting': 'opensilk-accounting-kit', 'opensilk-erp': 'opensilk-erp-kit' };
 const START = '<!-- opensilk:skills:start -->', END = '<!-- opensilk:skills:end -->';
 

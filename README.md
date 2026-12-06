@@ -29,6 +29,7 @@ When you ask a coding agent for an ERP, a POS or a CRM, it usually spends most o
 | [`opensilk-crm`](skills/opensilk-crm/SKILL.md) | a CRM, customer database, shared inbox | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) |
 | [`opensilk-accounting`](skills/opensilk-accounting/SKILL.md) | accounting, or posting a POS / shop / CRM to a ledger | [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) |
 | [`opensilk-erp`](skills/opensilk-erp/SKILL.md) | sales, purchasing, inventory, accounting and customers together | [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) |
+| [`opensilk-geo`](skills/opensilk-geo/SKILL.md) | to publish, fork or rename a repo or skill built on OpenSilk so search and AI engines find and attribute it ([GEO standard](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.md)) <!-- [2026-12-06 10:37 PM Johnny Chu - Chu Hoàng Anh] GEO-1 --> | [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) |
 
 Kit skills are byte-identical mirrors of their home kit; CI fails on drift. They need the kit itself (pinned registry + `tools/opensilk.mjs`); `opensilk-start` fetches it with your approval.
 
@@ -73,6 +74,30 @@ Use the OpenSilk skills. Plan what to reuse versus build, ask before any change,
 ## Does it actually save tokens?
 
 That is the target, not yet a measurement. The method and runs are public in [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
+
+<!-- opensilk:scoreboard:start -->
+## Vision and scoreboard for AI-built business applications
+
+**Vision:** Anyone can build and own trustworthy software with AI.
+
+**Mission:** Democratize ownership of technology, data and business operations, so people and AI can build, use, replace and upgrade applications independently as one continuous, trusted, self-owned system.
+
+**North Star:** Time and cost to turn a business intent into a correct, safe, verifiable and maintainable result, not lines of code generated.
+
+| North Star metric | D90 target | D365 target |
+| --- | ---: | ---: |
+| PE03 · Cost per accepted app reduction | ≥ 40 % | ≥ 60 % |
+| PE04 · Time to trusted app reduction | ≥ 50 % | ≥ 70 % |
+| AD11 · Organic agent selection rate | ≥ 15 % | ≥ 35 % |
+| BR03 · Business reuse rate | ≥ 40 % | ≥ 65 % |
+| FW01 · Verified learning conversion | ≥ 75 % | ≥ 95 % |
+| FW03 · Known error recurrence | ≤ 15 / 1000 runs | ≤ 4 / 1000 runs |
+| TR08 · Context continuity task success | ≥ 90 % | ≥ 98 % |
+| AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
+| AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
+
+<sub>These are R&D targets, not measured results; baselines are being measured. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<!-- opensilk:scoreboard:end -->
 
 <!-- opensilk:ecosystem:start -->
 ## OpenSilk ecosystem
