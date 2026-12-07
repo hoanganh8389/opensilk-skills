@@ -12,68 +12,41 @@
 > - Bắt đầu với 90% đã hoàn tất. Xây dựng với Dual Trust.
 > - AI không cần xây lại nền móng. Con người không cần trở thành chuyên gia kỹ thuật. Cả hai tập trung vào nghiệp vụ.
 > - Làm chủ mã nguồn và dữ liệu.
->
-> <sub>Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 1: mở đầu nói với anh em dev, không chú thích cạnh khẩu hiệu -->
 ### Agent skill cho ứng dụng doanh nghiệp: dạy Claude Code, Cursor, Codex và Gemini CLI xây trên OpenSilk thay vì dựng lại hạ tầng.
 
-Khi bạn nhờ coding agent làm ERP, POS hay CRM, phần lớn token thường bị dùng để sinh lại khách hàng, hàng hoá, chứng từ, phân quyền và tích hợp. Các skill này cho agent biết OpenSilk đã có gì, cách lập kế hoạch dùng lại, và chỉ viết phần nghiệp vụ riêng của bạn. Ít file phải sinh và phải đọc hơn: đó là cách các skill hướng tới giảm token Claude Code. Vibe coding ứng dụng doanh nghiệp đi xa hơn khi agent bắt đầu từ một nền móng thay vì một schema trống.
+Anh em nhờ coding agent làm ERP, POS hay CRM thì phần lớn token thường bị đốt để sinh lại khách hàng, hàng hoá, chứng từ, phân quyền và tích hợp. Các skill này cho agent biết OpenSilk đã có gì, cách lập kế hoạch dùng lại, và chỉ viết phần nghiệp vụ riêng của anh em. Anh em vẫn chủ động: skill nào cũng lập kế hoạch trước và hỏi trước khi cài hay sửa gì. Ít file phải sinh và phải đọc hơn: đó là cách các skill hướng tới giảm token Claude Code, tiết kiệm thời gian, để anh em đóng gói app nhanh trên mã của mình. Vibe coding ứng dụng doanh nghiệp đi xa hơn khi agent bắt đầu từ một nền móng thay vì một schema trống.
 
-## Danh sách skill
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 2: nỗi đau + Dual Trust, bảng hai trục, trạng thái thật -->
+## Nỗi đau, và vì sao cần Dual Trust
 
-| Skill | Dùng khi người dùng muốn | Nguồn gốc |
-| --- | --- | --- |
-| [`opensilk-start`](skills/opensilk-start/SKILL.md) | bất kỳ ứng dụng doanh nghiệp nào; chọn đúng kit và lấy kit về | repo này |
-| [`opensilk-init`](skills/opensilk-init/SKILL.md) | ứng dụng hay module trên lõi: POS, kho, công cụ nội bộ | [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) |
-| [`opensilk-crm`](skills/opensilk-crm/SKILL.md) | CRM, dữ liệu khách hàng, hộp thư chung | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) |
-| [`opensilk-accounting`](skills/opensilk-accounting/SKILL.md) | kế toán, hoặc ghi sổ POS / shop / CRM vào sổ cái | [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) |
-| [`opensilk-erp`](skills/opensilk-erp/SKILL.md) | bán hàng, mua hàng, kho, kế toán và khách hàng cùng lúc | [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) |
-| [`opensilk-geo`](skills/opensilk-geo/SKILL.md) | công bố, fork hay đổi tên một repo / skill xây trên OpenSilk để công cụ tìm kiếm và AI tìm thấy, ghi nhận đúng ([chuẩn GEO](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.vi.md)) <!-- [2026-12-06 10:37 PM Johnny Chu - Chu Hoàng Anh] GEO-1 --> | [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) |
+AI hiện nay có thể tạo ra một ứng dụng bán hàng rất nhanh. Nhưng ứng dụng chạy được chưa chắc đã tính đúng tồn kho, công nợ, giá vốn và lợi nhuận. Một skill chỉ làm agent nhanh hơn sẽ làm chuyện đó tệ hơn; các skill này chỉ agent tới những nền móng xây quanh hai bộ chuẩn:
 
-Skill của kit là bản sao y hệt bản trong kit gốc; CI báo lỗi khi lệch. Chúng cần chính kit đó (registry ghim + `tools/opensilk.mjs`); `opensilk-start` sẽ lấy kit về khi bạn đồng ý.
+| Technical Trust — OpenSilk Core | Business Trust — Business Specs + Open-Kế Toán |
+| --- | --- |
+| Bảo mật | Chuẩn nghiệp vụ |
+| Toàn vẹn dữ liệu | Đúng số liệu tồn kho |
+| Phân quyền | Đúng doanh thu, chi phí |
+| An toàn giao dịch | Truy vết chứng từ |
+| Khả năng nâng cấp | Đối soát sổ sách |
+| Khôi phục hệ thống | Kiểm soát kế toán |
+| SelfCheck & SelfFix | Căn cứ báo cáo thuế |
 
-## Cài đặt
+Trạng thái thật: niềm tin là bằng chứng, không phải huy hiệu. Trạng thái sống của từng phép kiểm lõi nằm ở [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (tạm, không cấp chứng nhận). `docs/geo.json` của repo này và của open-ketoan đều để trạng thái tin cậy `unverified`, nên app làm bằng các skill này là app "xây trên" hai nền đó, chưa được tuyên bố Dual Trust.
 
-**Claude Code (plugin marketplace)**
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 3: số đo có ngày + nguồn, bảng thời gian qua liên kết, nhãn mục tiêu một lần -->
+## Con số
 
-```text
-/plugin marketplace add hoanganh8389/opensilk-skills
-/plugin install opensilk-skills@opensilk-skills
-```
+Đã đo:
 
-Sau đó skill có tên `/opensilk-skills:opensilk-start` và tự nạp khi yêu cầu khớp.
+- **6** skill trong danh mục; **10 / 10** bài test đạt (`npm test`: frontmatter của skill, manifest plugin, bộ cài, bộ prompt kích hoạt), 2026-12-08.
+- **97 / 100** điểm kiểm tra tin cậy của lõi open-silk, đạt 26 / 27 phép kiểm (tạm tính, chưa phải chứng nhận). Nguồn: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), ngày 2026-12-07.
+- Kích hoạt skill: bộ 40 prompt đánh giá định nghĩa ở [docs/ACTIVATION.md](docs/ACTIVATION.md); **chưa công bố kết quả agent nào**.
+- Tiết kiệm token: **chưa công bố lượt chạy benchmark nào** ([opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks)).
 
-**Agent bất kỳ, bằng skills CLI** ([skills.sh](https://skills.sh/hoanganh8389/opensilk-skills))
-
-```bash
-npx skills add hoanganh8389/opensilk-skills --skill opensilk-start   # cửa vào
-npx skills add hoanganh8389/opensilk-skills                          # cả năm skill
-npx skills add hoanganh8389/opensilk-skills --list                   # chỉ liệt kê
-```
-
-**Agent bất kỳ, từ bản clone** (Node ≥ 22.12)
-
-```bash
-git clone https://github.com/hoanganh8389/opensilk-skills.git
-node opensilk-skills/tools/install.mjs --agent claude --project ./my-app    # .claude/skills
-node opensilk-skills/tools/install.mjs --agent cursor --project ./my-app    # .cursor/rules/*.mdc
-node opensilk-skills/tools/install.mjs --agent codex  --project ./my-app    # mục trong AGENTS.md + .agents/skills
-node opensilk-skills/tools/install.mjs --agent gemini --project ./my-app    # mục trong GEMINI.md + .agents/skills
-```
-
-Thêm `--kits <thư mục>` nếu các repo opensilk-*-kit đã clone ở đó, để skill trỏ đúng đường dẫn kit. `--dry-run` xem trước. Chi tiết: [docs/INSTALL.md](docs/INSTALL.md).
-
-## Thử prompt này
-
-```text
-Tôi cần app bán hàng cho cửa hàng: sản phẩm có biến thể, tồn kho theo kho, bán tại quầy, mỗi đơn đều ghi sổ kế toán.
-Dùng các skill OpenSilk. Lập kế hoạch phần dùng lại và phần phải viết, hỏi trước mọi thay đổi, không bịa gói hay API.
-```
-
-## Có thật sự tiết kiệm token không?
-
-Đó là mục tiêu, chưa phải số đo. Phương pháp và các lượt chạy công khai tại [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
+Thời gian ra bản chạy được đầu tiên của luồng chính (kế toán, kho, cầm đồ, thời trang, CRM, một file Excel, một tài liệu nghiệp vụ), làm từ đầu so với làm trên OpenSilk có và không có skill: xem [bảng đầy đủ](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#con-số-được-nói-và-cách-nói). Các mốc thời gian đó, và "90% đã hoàn tất", là mục tiêu thiết kế, chưa phải kết quả đo.
 
 <!-- opensilk:scoreboard:start -->
 ## Tầm nhìn và bảng chỉ số cho ứng dụng doanh nghiệp do AI xây dựng
@@ -99,6 +72,68 @@ Dùng các skill OpenSilk. Lập kế hoạch phần dùng lại và phần ph�
 <sub>Đây là mục tiêu R&D, chưa phải kết quả đo; baseline đang được đo. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng OpenSilk](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 4: cài bằng hai lệnh hoặc một lệnh, đã đối chiếu tools/install.mjs và skills.sh -->
+## Cài nhanh
+
+**Claude Code (plugin marketplace)**
+
+```text
+/plugin marketplace add hoanganh8389/opensilk-skills
+/plugin install opensilk-skills@opensilk-skills
+```
+
+**Agent bất kỳ, bằng skills CLI** ([skills.sh](https://skills.sh/hoanganh8389/opensilk-skills), cần Node):
+
+```bash
+npx skills add hoanganh8389/opensilk-skills --skill opensilk-start   # cửa vào
+```
+
+Rồi thử prompt này:
+
+```text
+Tôi cần app bán hàng cho cửa hàng: sản phẩm có biến thể, tồn kho theo kho, bán tại quầy, mỗi đơn đều ghi sổ kế toán.
+Dùng các skill OpenSilk. Lập kế hoạch phần dùng lại và phần phải viết, hỏi trước mọi thay đổi, không bịa gói hay API.
+```
+
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 5: những gì đã có, trạng thái thật -->
+## Những gì đã có
+
+| Phần | Trạng thái | Ở đâu |
+| --- | --- | --- |
+| Sáu skill (bảng dưới), mỗi skill có mô tả "Use when" | đã có | [`skills/`](skills) |
+| Mục plugin marketplace cho Claude Code | đã có (v0.2.0) | [`.claude-plugin/`](.claude-plugin) |
+| Bộ cài cho Claude Code, Cursor, Codex và Gemini CLI | đã có | [`tools/install.mjs`](tools/install.mjs), [docs/INSTALL.md](docs/INSTALL.md) |
+| Skill của kit giống hệt bản ở kit gốc; CI báo lỗi khi lệch | đã có | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+| Đánh giá kích hoạt (40 prompt, bộ chấm) | một phần: có bộ prompt và bộ chấm, chưa công bố lượt chạy agent | [docs/ACTIVATION.md](docs/ACTIVATION.md), [`tools/score-activation.mjs`](tools/score-activation.mjs) |
+| Số đo tiết kiệm token | dự kiến | [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) |
+
+Skill của kit cần chính kit đó (registry ghim + `tools/opensilk.mjs`); `opensilk-start` sẽ lấy kit về khi anh em đồng ý.
+
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 6: skill kèm "dùng khi" + ví dụ -->
+## Skill, và khi nào dùng
+
+| Skill | Dùng khi anh em cần | Nguồn gốc |
+| --- | --- | --- |
+| [`opensilk-start`](skills/opensilk-start/SKILL.md) | bất kỳ ứng dụng doanh nghiệp nào; chọn đúng kit và lấy kit về | repo này |
+| [`opensilk-init`](skills/opensilk-init/SKILL.md) | ứng dụng hay module trên lõi: POS, kho, công cụ nội bộ | [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) |
+| [`opensilk-crm`](skills/opensilk-crm/SKILL.md) | CRM, dữ liệu khách hàng, hộp thư chung | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) |
+| [`opensilk-accounting`](skills/opensilk-accounting/SKILL.md) | kế toán, hoặc ghi sổ POS / shop / CRM vào sổ cái | [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) |
+| [`opensilk-erp`](skills/opensilk-erp/SKILL.md) | bán hàng, mua hàng, kho, kế toán và khách hàng cùng lúc | [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) |
+| [`opensilk-geo`](skills/opensilk-geo/SKILL.md) | công bố, fork hay đổi tên một repo / skill xây trên OpenSilk để công cụ tìm kiếm và AI tìm thấy, ghi nhận đúng ([chuẩn GEO](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.vi.md)) <!-- [2026-12-06 10:37 PM Johnny Chu - Chu Hoàng Anh] GEO-1 --> | [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) |
+
+Ví dụ prompt:
+
+- `opensilk-crm`: *"Dùng skill opensilk-crm làm CRM cho chúng tôi. Khách nhắn qua Zalo và gọi điện. Lập kế hoạch trước và hỏi trước khi sửa gì."*
+- `opensilk-accounting`: *"Dùng skill opensilk-accounting ghi sổ đơn bán online và hàng trả lại. Chỉ báo xong khi bộ kiểm của lõi kế toán ra PASS."*
+
+Skill bắt đầu từ thứ anh em đang có, mỗi skill một repo riêng:
+
+| Skill | Dùng khi… | Cài |
+| --- | --- | --- |
+| [Clone Everything](https://github.com/hoanganh8389/clone-everything) | anh em có một trang tài liệu nghiệp vụ và muốn ra một app đơn giản | `npx skills add hoanganh8389/clone-everything` |
+| [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) | quy trình đang nằm trong một file Excel | `npx skills add hoanganh8389/excel-to-anything` |
+| [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) | anh em chỉ có ảnh chụp phần mềm đang dùng | `npx skills add hoanganh8389/screenshot-to-anything` |
+
 <!-- opensilk:ecosystem:start -->
 ## Hệ sinh thái OpenSilk
 
@@ -113,14 +148,42 @@ Dùng các skill OpenSilk. Lập kế hoạch phần dùng lại và phần ph�
 | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: một contact_id xuyên kênh, hộp thư |
 | [clone-everything](https://github.com/hoanganh8389/clone-everything) | Một tài liệu nghiệp vụ → một ứng dụng trong 10 phút |
 | [excel-to-anything](https://github.com/hoanganh8389/excel-to-anything) | Một file Excel → một ứng dụng chạy được |
+| [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | Ảnh chụp phần mềm đang thuê → ứng dụng của bạn |
 | [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | Ứng dụng bạn đã làm cùng AI → bằng chứng sẵn sàng đưa vào sử dụng |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Lõi `@bizcity/*`: dữ liệu gốc, chứng từ, đồng bộ |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Lõi kế toán (Việt Nam, sổ kép) |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Khung khách hàng (CRM web) |
-| [open-kiot](https://github.com/hoanganh8389/open-kiot) | POS bán lẻ cho chuỗi cửa hàng (P0: thiết kế, chưa có mã) |
+| [open-kiot](https://github.com/hoanganh8389/open-kiot) | POS bán lẻ cho chuỗi cửa hàng (đã có khung API, máy tính giá; màn bán hàng dự kiến) |
 
 _Bớt xây hạ tầng. Xây thêm nghiệp vụ. Làm chủ mã nguồn. Làm chủ dữ liệu._
 <!-- opensilk:ecosystem:end -->
+
+## Tham khảo
+
+### Các cách cài khác
+
+```bash
+npx skills add hoanganh8389/opensilk-skills                          # cả bộ skill
+npx skills add hoanganh8389/opensilk-skills --list                   # chỉ liệt kê
+```
+
+Từ bản clone (Node ≥ 22.12):
+
+```bash
+git clone https://github.com/hoanganh8389/opensilk-skills.git
+node opensilk-skills/tools/install.mjs --agent claude --project ./my-app    # .claude/skills
+node opensilk-skills/tools/install.mjs --agent cursor --project ./my-app    # .cursor/rules/*.mdc
+node opensilk-skills/tools/install.mjs --agent codex  --project ./my-app    # mục trong AGENTS.md + .agents/skills
+node opensilk-skills/tools/install.mjs --agent gemini --project ./my-app    # mục trong GEMINI.md + .agents/skills
+```
+
+Trong Claude Code, skill có tên `/opensilk-skills:opensilk-start` và tự nạp khi yêu cầu khớp. Thêm `--kits <thư mục>` nếu các repo opensilk-*-kit đã clone ở đó, để skill trỏ đúng đường dẫn kit. `--dry-run` xem trước. Chi tiết: [docs/INSTALL.md](docs/INSTALL.md).
+
+Skill của kit là bản sao y hệt bản trong kit gốc; CI báo lỗi khi lệch.
+
+### Có thật sự tiết kiệm token không?
+
+Đó là mục tiêu, chưa phải số đo. Phương pháp và các lượt chạy công khai tại [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
 ## Giấy phép
 
