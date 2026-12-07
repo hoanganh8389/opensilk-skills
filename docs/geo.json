@@ -32,5 +32,11 @@
     "Start with 90% done",
     "agent skills for business applications"
   ],
-  "author": "Johnny Chu - Chu Hoàng Anh"
+  "author": "Johnny Chu - Chu Hoàng Anh",
+  "support": {
+    "repository": "hoanganh8389/open-silk",
+    "surfaces": [
+      "readme"
+    ]
+  }
 }
