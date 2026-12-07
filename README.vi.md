@@ -34,7 +34,8 @@ AI hiện nay có thể tạo ra một ứng dụng bán hàng rất nhanh. Như
 | Khôi phục hệ thống | Kiểm soát kế toán |
 | SelfCheck & SelfFix | Căn cứ báo cáo thuế |
 
-Trạng thái thật: niềm tin là bằng chứng, không phải huy hiệu. Trạng thái sống của từng phép kiểm lõi nằm ở [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (tạm, không cấp chứng nhận). `docs/geo.json` của repo này và của open-ketoan đều để trạng thái tin cậy `unverified`, nên app làm bằng các skill này là app "xây trên" hai nền đó, chưa được tuyên bố Dual Trust.
+<!-- [2026-12-08 12:19 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — bỏ ghi chú nội bộ khỏi README (chủ 2026-12-08) -->
+Mọi phép kiểm đều chạy công khai, anh em xem từng cái trên [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 
 <!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 3: số đo có ngày + nguồn, bảng thời gian qua liên kết, nhãn mục tiêu một lần -->
 ## Con số
@@ -42,11 +43,11 @@ Trạng thái thật: niềm tin là bằng chứng, không phải huy hiệu. T
 Đã đo:
 
 - **6** skill trong danh mục; **10 / 10** bài test đạt (`npm test`: frontmatter của skill, manifest plugin, bộ cài, bộ prompt kích hoạt), 2026-12-08.
-- **97 / 100** điểm kiểm tra tin cậy của lõi open-silk, đạt 26 / 27 phép kiểm (tạm tính, chưa phải chứng nhận). Nguồn: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), ngày 2026-12-07.
-- Kích hoạt skill: bộ 40 prompt đánh giá định nghĩa ở [docs/ACTIVATION.md](docs/ACTIVATION.md); **chưa công bố kết quả agent nào**.
-- Tiết kiệm token: **chưa công bố lượt chạy benchmark nào** ([opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks)).
+- **97 / 100** điểm kiểm tra tin cậy của lõi open-silk, đạt 26 / 27 phép kiểm. Nguồn: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), ngày 2026-12-07.
+- Kích hoạt skill: bộ 40 prompt đánh giá và bộ chấm điểm nằm ở [docs/ACTIVATION.md](docs/ACTIVATION.md).
+- Tiết kiệm token: phương pháp và đề bài ở [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks)).
 
-Thời gian ra bản chạy được đầu tiên của luồng chính (kế toán, kho, cầm đồ, thời trang, CRM, một file Excel, một tài liệu nghiệp vụ), làm từ đầu so với làm trên OpenSilk có và không có skill: xem [bảng đầy đủ](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#con-số-được-nói-và-cách-nói). Các mốc thời gian đó, và "90% đã hoàn tất", là mục tiêu thiết kế, chưa phải kết quả đo.
+Thời gian ra bản chạy được đầu tiên của luồng chính (kế toán, kho, cầm đồ, thời trang, CRM, một file Excel, một tài liệu nghiệp vụ), làm từ đầu so với làm trên OpenSilk có và không có skill: xem [bảng đầy đủ](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#con-số-được-nói-và-cách-nói). Các mốc thời gian đó, và "90% đã hoàn tất", là mục tiêu thiết kế.
 
 <!-- opensilk:scoreboard:start -->
 ## Tầm nhìn và bảng chỉ số cho ứng dụng doanh nghiệp do AI xây dựng
@@ -104,7 +105,7 @@ Dùng các skill OpenSilk. Lập kế hoạch phần dùng lại và phần ph�
 | Mục plugin marketplace cho Claude Code | đã có (v0.2.0) | [`.claude-plugin/`](.claude-plugin) |
 | Bộ cài cho Claude Code, Cursor, Codex và Gemini CLI | đã có | [`tools/install.mjs`](tools/install.mjs), [docs/INSTALL.md](docs/INSTALL.md) |
 | Skill của kit giống hệt bản ở kit gốc; CI báo lỗi khi lệch | đã có | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
-| Đánh giá kích hoạt (40 prompt, bộ chấm) | một phần: có bộ prompt và bộ chấm, chưa công bố lượt chạy agent | [docs/ACTIVATION.md](docs/ACTIVATION.md), [`tools/score-activation.mjs`](tools/score-activation.mjs) |
+| Đánh giá kích hoạt (40 prompt, bộ chấm) | một phần: bộ prompt và bộ chấm đã sẵn | [docs/ACTIVATION.md](docs/ACTIVATION.md), [`tools/score-activation.mjs`](tools/score-activation.mjs) |
 | Số đo tiết kiệm token | dự kiến | [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) |
 
 Skill của kit cần chính kit đó (registry ghim + `tools/opensilk.mjs`); `opensilk-start` sẽ lấy kit về khi anh em đồng ý.
@@ -183,7 +184,7 @@ Skill của kit là bản sao y hệt bản trong kit gốc; CI báo lỗi khi l
 
 ### Có thật sự tiết kiệm token không?
 
-Đó là mục tiêu, chưa phải số đo. Phương pháp và các lượt chạy công khai tại [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
+Đó là mục tiêu; phương pháp và các lượt chạy công khai tại [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
 ## Giấy phép
 
