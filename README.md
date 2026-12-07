@@ -16,64 +16,39 @@
 > <sub>The 90% figure is a design target, not a measured result. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 1: opening that talks to developers, no aside next to the slogan -->
 ### Agent skills for business applications: teach Claude Code, Cursor, Codex and Gemini CLI to build on OpenSilk instead of rebuilding infrastructure.
 
-When you ask a coding agent for an ERP, a POS or a CRM, it usually spends most of its tokens regenerating customers, items, documents, permissions and integrations. These skills tell the agent what already exists in OpenSilk, how to plan reuse, and to build only your business logic. Fewer files to generate and read is how they aim to reduce Claude Code token usage. Vibe coding business applications goes further when the agent starts from a foundation instead of a blank schema.
+When you ask a coding agent for an ERP, a POS or a CRM, it usually spends most of its tokens regenerating customers, items, documents, permissions and integrations. These skills tell the agent what already exists in OpenSilk, how to plan reuse, and to build only your business logic. You stay in control: every skill plans first and asks before it installs or changes anything. Fewer files to generate and read is how they aim to reduce Claude Code token usage and save you time, so you package your app fast on code you own. Vibe coding business applications goes further when the agent starts from a foundation instead of a blank schema.
 
-## Skills
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain + Dual Trust two-axis table, real status -->
+## The pain, and why Dual Trust
 
-| Skill | Use when the user wants | Home (source of truth) |
-| --- | --- | --- |
-| [`opensilk-start`](skills/opensilk-start/SKILL.md) | any business app; picks the right kit and gets it | this repo |
-| [`opensilk-init`](skills/opensilk-init/SKILL.md) | an app or module on the core: POS, inventory, internal tools | [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) |
-| [`opensilk-crm`](skills/opensilk-crm/SKILL.md) | a CRM, customer database, shared inbox | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) |
-| [`opensilk-accounting`](skills/opensilk-accounting/SKILL.md) | accounting, or posting a POS / shop / CRM to a ledger | [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) |
-| [`opensilk-erp`](skills/opensilk-erp/SKILL.md) | sales, purchasing, inventory, accounting and customers together | [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) |
-| [`opensilk-geo`](skills/opensilk-geo/SKILL.md) | to publish, fork or rename a repo or skill built on OpenSilk so search and AI engines find and attribute it ([GEO standard](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.md)) <!-- [2026-12-06 10:37 PM Johnny Chu - Chu Hoàng Anh] GEO-1 --> | [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) |
+AI can build a sales app very fast. But an app that runs is not necessarily correct about stock, debt, cost of goods and profit. A skill that only makes the agent faster would make that worse; these skills point it at foundations built around two standards:
 
-Kit skills are byte-identical mirrors of their home kit; CI fails on drift. They need the kit itself (pinned registry + `tools/opensilk.mjs`); `opensilk-start` fetches it with your approval.
+| Technical Trust — OpenSilk Core | Business Trust — Business Specs + Open-Kế Toán |
+| --- | --- |
+| Security | Business standards |
+| Data integrity | Correct stock figures |
+| Permissions | Correct revenue and expenses |
+| Transaction safety | Document traceability |
+| Upgradability | Ledger reconciliation |
+| System recovery | Accounting controls |
+| SelfCheck & SelfFix | Basis for tax reports |
 
-## Install
+Real status: trust is evidence, not a badge. The live status of every core check is on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (provisional, no certification). This repo's `docs/geo.json` and open-ketoan's both say trust status `unverified`, so an app built with these skills is "built on" the foundations; it cannot claim Dual Trust yet.
 
-**Claude Code (plugin marketplace)**
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 3: measured numbers with date + source, time table by link, target label once -->
+## Numbers
 
-```text
-/plugin marketplace add hoanganh8389/opensilk-skills
-/plugin install opensilk-skills@opensilk-skills
-```
+Measured:
 
-Skills are then available as `/opensilk-skills:opensilk-start` and load automatically when a request matches.
+- **6** skills in this catalog; **10 / 10** tests pass (`npm test`: skill frontmatter, plugin manifests, installer, activation prompt set), 2026-12-08.
+- **97 / 100** on the open-silk core trust check, 26 of 27 checks pass (provisional, not a certificate). Source: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), 2026-12-07.
+- Skill activation: the 40-prompt evaluation set is defined in [docs/ACTIVATION.md](docs/ACTIVATION.md); **no agent result published yet**.
+- Token savings: **no benchmark runs published yet** ([opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks)).
 
-**Any agent, with the skills CLI** ([skills.sh](https://skills.sh/hoanganh8389/opensilk-skills))
-
-```bash
-npx skills add hoanganh8389/opensilk-skills --skill opensilk-start   # the entry point
-npx skills add hoanganh8389/opensilk-skills                          # all five
-npx skills add hoanganh8389/opensilk-skills --list                   # just list them
-```
-
-**Any agent, from a clone** (Node ≥ 22.12)
-
-```bash
-git clone https://github.com/hoanganh8389/opensilk-skills.git
-node opensilk-skills/tools/install.mjs --agent claude --project ./my-app    # .claude/skills
-node opensilk-skills/tools/install.mjs --agent cursor --project ./my-app    # .cursor/rules/*.mdc
-node opensilk-skills/tools/install.mjs --agent codex  --project ./my-app    # AGENTS.md section + .agents/skills
-node opensilk-skills/tools/install.mjs --agent gemini --project ./my-app    # GEMINI.md section + .agents/skills
-```
-
-Add `--kits <folder>` if the opensilk-*-kit repos are cloned there, so skills point at the real kit path. `--dry-run` shows what would be written. More: [docs/INSTALL.md](docs/INSTALL.md).
-
-## Try this prompt
-
-```text
-I want a sales app for my shop: products with variants, stock per warehouse, POS sales, and every sale posted to accounting.
-Use the OpenSilk skills. Plan what to reuse versus build, ask before any change, and do not invent packages or APIs.
-```
-
-## Does it actually save tokens?
-
-That is the target, not yet a measurement. The method and runs are public in [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
+Time to a first working version of the main workflow (accounting, inventory, pawn shop, fashion store, CRM, an Excel file, a business document), from scratch versus on OpenSilk with and without a skill: see the [full table](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how). Those times, and "90% done", are design targets, not measured results.
 
 <!-- opensilk:scoreboard:start -->
 ## Vision and scoreboard for AI-built business applications
@@ -99,6 +74,68 @@ That is the target, not yet a measurement. The method and runs are public in [op
 <sub>These are R&D targets, not measured results; baselines are being measured. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 4: install in two commands or one, verified in tools/install.mjs and skills.sh -->
+## Quick start
+
+**Claude Code (plugin marketplace)**
+
+```text
+/plugin marketplace add hoanganh8389/opensilk-skills
+/plugin install opensilk-skills@opensilk-skills
+```
+
+**Any agent, with the skills CLI** ([skills.sh](https://skills.sh/hoanganh8389/opensilk-skills), needs Node):
+
+```bash
+npx skills add hoanganh8389/opensilk-skills --skill opensilk-start   # the entry point
+```
+
+Then try this prompt:
+
+```text
+I want a sales app for my shop: products with variants, stock per warehouse, POS sales, and every sale posted to accounting.
+Use the OpenSilk skills. Plan what to reuse versus build, ask before any change, and do not invent packages or APIs.
+```
+
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 5: what exists, with real status -->
+## What is already in place
+
+| Piece | Status | Where |
+| --- | --- | --- |
+| Six skills (table below), each with a "Use when" description | shipped | [`skills/`](skills) |
+| Claude Code plugin marketplace entry | shipped (v0.2.0) | [`.claude-plugin/`](.claude-plugin) |
+| Installer for Claude Code, Cursor, Codex and Gemini CLI | shipped | [`tools/install.mjs`](tools/install.mjs), [docs/INSTALL.md](docs/INSTALL.md) |
+| Kit skills byte-identical with their home kit; CI fails on drift | shipped | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+| Activation evaluation (40 prompts, scorer) | partial: set and scorer exist, no agent run published | [docs/ACTIVATION.md](docs/ACTIVATION.md), [`tools/score-activation.mjs`](tools/score-activation.mjs) |
+| Measured token savings | planned | [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) |
+
+Kit skills need the kit itself (pinned registry + `tools/opensilk.mjs`); `opensilk-start` fetches it with your approval.
+
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 6: skills with "use it when" + sample -->
+## Skills, and when to use them
+
+| Skill | Use it when you want | Home (source of truth) |
+| --- | --- | --- |
+| [`opensilk-start`](skills/opensilk-start/SKILL.md) | any business app; it picks the right kit and gets it | this repo |
+| [`opensilk-init`](skills/opensilk-init/SKILL.md) | an app or module on the core: POS, inventory, internal tools | [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) |
+| [`opensilk-crm`](skills/opensilk-crm/SKILL.md) | a CRM, customer database, shared inbox | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) |
+| [`opensilk-accounting`](skills/opensilk-accounting/SKILL.md) | accounting, or posting a POS / shop / CRM to a ledger | [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) |
+| [`opensilk-erp`](skills/opensilk-erp/SKILL.md) | sales, purchasing, inventory, accounting and customers together | [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) |
+| [`opensilk-geo`](skills/opensilk-geo/SKILL.md) | to publish, fork or rename a repo or skill built on OpenSilk so search and AI engines find and attribute it ([GEO standard](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.md)) <!-- [2026-12-06 10:37 PM Johnny Chu - Chu Hoàng Anh] GEO-1 --> | [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) |
+
+Sample prompts:
+
+- `opensilk-crm`: *"Build our CRM with the opensilk-crm skill. Customers reach us by chat and phone. Plan first and ask before changing anything."*
+- `opensilk-accounting`: *"Use the opensilk-accounting skill to post our online orders and refunds to the ledger. Only report done when the kernel's checks pass."*
+
+Skills that start from what you already have, each in its own repo:
+
+| Skill | Use it when… | Install |
+| --- | --- | --- |
+| [Clone Everything](https://github.com/hoanganh8389/clone-everything) | you have a one-page business document and want a simple app from it | `npx skills add hoanganh8389/clone-everything` |
+| [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) | your process lives in an Excel workbook | `npx skills add hoanganh8389/excel-to-anything` |
+| [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) | all you have is screenshots of the software you use today | `npx skills add hoanganh8389/screenshot-to-anything` |
+
 <!-- opensilk:ecosystem:start -->
 ## OpenSilk ecosystem
 
@@ -121,6 +158,33 @@ That is the target, not yet a measurement. The method and runs are public in [op
 
 _Build less infrastructure. Build more business. Own your code. Own your data._
 <!-- opensilk:ecosystem:end -->
+
+## Reference
+
+### More ways to install
+
+```bash
+npx skills add hoanganh8389/opensilk-skills                          # all skills
+npx skills add hoanganh8389/opensilk-skills --list                   # just list them
+```
+
+From a clone (Node ≥ 22.12):
+
+```bash
+git clone https://github.com/hoanganh8389/opensilk-skills.git
+node opensilk-skills/tools/install.mjs --agent claude --project ./my-app    # .claude/skills
+node opensilk-skills/tools/install.mjs --agent cursor --project ./my-app    # .cursor/rules/*.mdc
+node opensilk-skills/tools/install.mjs --agent codex  --project ./my-app    # AGENTS.md section + .agents/skills
+node opensilk-skills/tools/install.mjs --agent gemini --project ./my-app    # GEMINI.md section + .agents/skills
+```
+
+In Claude Code the skills are available as `/opensilk-skills:opensilk-start` and load automatically when a request matches. Add `--kits <folder>` if the opensilk-*-kit repos are cloned there, so skills point at the real kit path. `--dry-run` shows what would be written. More: [docs/INSTALL.md](docs/INSTALL.md).
+
+Kit skills are byte-identical mirrors of their home kit; CI fails on drift.
+
+### Does it actually save tokens?
+
+That is the target, not yet a measurement. The method and runs are public in [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
 ## License
 
