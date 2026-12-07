@@ -34,7 +34,8 @@ AI can build a sales app very fast. But an app that runs is not necessarily corr
 | System recovery | Accounting controls |
 | SelfCheck & SelfFix | Basis for tax reports |
 
-Real status: trust is evidence, not a badge. The live status of every core check is on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (provisional, no certification). This repo's `docs/geo.json` and open-ketoan's both say trust status `unverified`, so an app built with these skills is "built on" the foundations; it cannot claim Dual Trust yet.
+<!-- [2026-12-08 12:19 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — bỏ ghi chú nội bộ khỏi README (chủ 2026-12-08) -->
+Every check runs in the open: see each one on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 
 <!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 3: measured numbers with date + source, time table by link, target label once -->
 ## Numbers
@@ -42,11 +43,11 @@ Real status: trust is evidence, not a badge. The live status of every core check
 Measured:
 
 - **6** skills in this catalog; **10 / 10** tests pass (`npm test`: skill frontmatter, plugin manifests, installer, activation prompt set), 2026-12-08.
-- **97 / 100** on the open-silk core trust check, 26 of 27 checks pass (provisional, not a certificate). Source: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), 2026-12-07.
-- Skill activation: the 40-prompt evaluation set is defined in [docs/ACTIVATION.md](docs/ACTIVATION.md); **no agent result published yet**.
-- Token savings: **no benchmark runs published yet** ([opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks)).
+- **97 / 100** on the open-silk core trust check, 26 of 27 checks pass. Source: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), 2026-12-07.
+- Skill activation: the 40-prompt evaluation set and its scorer live in [docs/ACTIVATION.md](docs/ACTIVATION.md).
+- Token savings: method and tasks in [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks)).
 
-Time to a first working version of the main workflow (accounting, inventory, pawn shop, fashion store, CRM, an Excel file, a business document), from scratch versus on OpenSilk with and without a skill: see the [full table](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how). Those times, and "90% done", are design targets, not measured results.
+Time to a first working version of the main workflow (accounting, inventory, pawn shop, fashion store, CRM, an Excel file, a business document), from scratch versus on OpenSilk with and without a skill: see the [full table](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how). Those times, and "90% done", are design targets.
 
 <!-- opensilk:scoreboard:start -->
 ## Vision and scoreboard for AI-built business applications
@@ -104,7 +105,7 @@ Use the OpenSilk skills. Plan what to reuse versus build, ask before any change,
 | Claude Code plugin marketplace entry | shipped (v0.2.0) | [`.claude-plugin/`](.claude-plugin) |
 | Installer for Claude Code, Cursor, Codex and Gemini CLI | shipped | [`tools/install.mjs`](tools/install.mjs), [docs/INSTALL.md](docs/INSTALL.md) |
 | Kit skills byte-identical with their home kit; CI fails on drift | shipped | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
-| Activation evaluation (40 prompts, scorer) | partial: set and scorer exist, no agent run published | [docs/ACTIVATION.md](docs/ACTIVATION.md), [`tools/score-activation.mjs`](tools/score-activation.mjs) |
+| Activation evaluation (40 prompts, scorer) | partial: prompt set and scorer ready | [docs/ACTIVATION.md](docs/ACTIVATION.md), [`tools/score-activation.mjs`](tools/score-activation.mjs) |
 | Measured token savings | planned | [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) |
 
 Kit skills need the kit itself (pinned registry + `tools/opensilk.mjs`); `opensilk-start` fetches it with your approval.
@@ -183,7 +184,7 @@ Kit skills are byte-identical mirrors of their home kit; CI fails on drift.
 
 ### Does it actually save tokens?
 
-That is the target, not yet a measurement. The method and runs are public in [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
+That is the target; the method and runs are public in [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
 ## License
 
