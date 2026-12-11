@@ -34,6 +34,8 @@ node <kit>/tools/opensilk.mjs fetch --project <app>
 
 Each source lands in `<app>/.opensilk/<source-id>` at its pinned commit. Add `.opensilk/` to the app's `.gitignore`. Vendored copies are **read-only reference**: never edit, build or run scripts inside them.
 
+Then add the Business App Starter docs (bizcity-platform PHASE-006): `node <kit>/tools/opensilk.mjs starter --project <app> --need <needs> --dry-run`, show the list, and after approval run it without `--dry-run`. It writes `docs/BUSINESS-SPEC.md` (the user describes the business with numeric examples), `docs/00-CANON.md`, `docs/CAPABILITY-MAP.md` (pre-filled from the plan as undecided candidates), `docs/ACCEPTANCE.md`, `AGENTS.md`, `CLAUDE.md` and a PR template, and **never overwrites an existing file** (re-running is safe; a kept map returns its rows to merge by hand). If it reports `INDEX_STALE`, verify each map row in the vendored source at the pinned tag, not in the library index.
+
 ## 4. Read only what the plan lists
 
 Read each source's `AGENTS.md` first (source rules override this skill), then `readFirst` and the `read` files of reused capabilities. Do not load whole repos. Some source docs are written in Vietnamese; read them as they are and answer the user in the user's language. Where docs and the registry `status` disagree, trust the code at the pinned commit and report the difference.
