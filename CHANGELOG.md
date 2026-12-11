@@ -7,6 +7,7 @@
 
 ## Unreleased
 
+- Kit skills `opensilk-init`, `opensilk-accounting`, `opensilk-crm`, `opensilk-erp` (mirrors): one step after `fetch` — `opensilk.mjs starter` adds the Business App Starter docs (bizcity-platform PHASE-006 BAS-03), never overwriting existing files; `INDEX_STALE` ⇒ verify in the vendored source.
 - Activation evaluation: 40-prompt set (`tests/activation/prompts.json`), `tools/score-activation.mjs`, `docs/ACTIVATION.md`. No agent results yet.
 
 ## 0.1.0 — 2026-11-29
