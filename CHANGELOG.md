@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Kit skills (mirrors): `starter` installs the full repo skeleton (architecture, domain model, contributing guide, app manifest) and keeps one source per slot in repos that already have documents. `opensilk-init` catches up with its home kit (library search before writing a reusable function). <!-- [2026-12-13 02:40 AM Johnny Chu - Chu Hoàng Anh] BAS-09 -->
+
 ## 0.2.0 — 2026-12-06 <!-- [2026-12-06 10:37 PM Johnny Chu - Chu Hoàng Anh] GEO-1 -->
 
 - Skill `opensilk-geo` (mirror; home: opensilk-growth): publish a repo, fork or skill built on OpenSilk the GEO way (`docs/geo.json`, canonical entity ids, honest trust status). Needs no kit.
