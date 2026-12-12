@@ -122,6 +122,8 @@ Kit skills need the kit itself (pinned registry + `tools/opensilk.mjs`); `opensi
 | [`opensilk-erp`](skills/opensilk-erp/SKILL.md) | sales, purchasing, inventory, accounting and customers together | [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) |
 | [`opensilk-geo`](skills/opensilk-geo/SKILL.md) | to publish, fork or rename a repo or skill built on OpenSilk so search and AI engines find and attribute it ([GEO standard](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.md)) <!-- [2026-12-06 10:37 PM Johnny Chu - Chu Hoàng Anh] GEO-1 --> | [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) |
 
+Not sure you need a business app at all? Start with [AgentLess](https://github.com/hoanganh8389/agentless-skill), a separate small skill that picks the simplest safe route first: no code, an existing tool or app, one reused function, or a framework such as OpenSilk when it is needed. <!-- [2026-12-12 10:19 PM Johnny Chu - Chu Hoàng Anh] AGENTLESS -->
+
 Sample prompts:
 
 - `opensilk-crm`: *"Build our CRM with the opensilk-crm skill. Customers reach us by chat and phone. Plan first and ask before changing anything."*

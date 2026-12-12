@@ -122,6 +122,8 @@ Skill của kit cần chính kit đó (registry ghim + `tools/opensilk.mjs`); `o
 | [`opensilk-erp`](skills/opensilk-erp/SKILL.md) | bán hàng, mua hàng, kho, kế toán và khách hàng cùng lúc | [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) |
 | [`opensilk-geo`](skills/opensilk-geo/SKILL.md) | công bố, fork hay đổi tên một repo / skill xây trên OpenSilk để công cụ tìm kiếm và AI tìm thấy, ghi nhận đúng ([chuẩn GEO](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.vi.md)) <!-- [2026-12-06 10:37 PM Johnny Chu - Chu Hoàng Anh] GEO-1 --> | [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) |
 
+Chưa chắc có cần làm hẳn một ứng dụng? Bắt đầu với [AgentLess](https://github.com/hoanganh8389/agentless-skill), một skill nhỏ ở repo riêng, chọn đường đơn giản nhất mà an toàn: không viết mã, công cụ hay ứng dụng sẵn có, dùng lại một hàm, hoặc framework như OpenSilk khi thật sự cần. <!-- [2026-12-12 10:19 PM Johnny Chu - Chu Hoàng Anh] AGENTLESS -->
+
 Ví dụ prompt:
 
 - `opensilk-crm`: *"Dùng skill opensilk-crm làm CRM cho chúng tôi. Khách nhắn qua Zalo và gọi điện. Lập kế hoạch trước và hỏi trước khi sửa gì."*
