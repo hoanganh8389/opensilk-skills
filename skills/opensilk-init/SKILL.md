@@ -32,9 +32,9 @@ node <kit>/tools/opensilk.mjs fetch --project <app> --dry-run
 node <kit>/tools/opensilk.mjs fetch --project <app>
 ```
 
-Each source lands in `<app>/.opensilk/<source-id>` at its pinned commit. Add `.opensilk/` to the app's `.gitignore`. Vendored copies are **read-only reference**: never edit, build or run scripts inside them.
+Each source lands in `<app>/.opensilk/<source-id>` at its pinned commit. Add `.opensilk/` to the app's `.gitignore`. Vendored copies are **read-only reference**: never edit, build or run scripts inside them, except the read-only library search in step 6 and the commands this kit prints.
 
-Then add the Business App Starter docs (bizcity-platform PHASE-006): `node <kit>/tools/opensilk.mjs starter --project <app> --need <needs> --dry-run`, show the list, and after approval run it without `--dry-run`. It writes `docs/BUSINESS-SPEC.md` (the user describes the business with numeric examples), `docs/00-CANON.md`, `docs/CAPABILITY-MAP.md` (pre-filled from the plan as undecided candidates), `docs/ACCEPTANCE.md`, `AGENTS.md`, `CLAUDE.md` and a PR template, and **never overwrites an existing file** (re-running is safe; a kept map returns its rows to merge by hand). If it reports `INDEX_STALE`, verify each map row in the vendored source at the pinned tag, not in the library index.
+Then add the Business App Starter docs (bizcity-platform PHASE-006): `node <kit>/tools/opensilk.mjs starter --project <app> --need <needs> --dry-run`, show the list, and after approval run it without `--dry-run`. It writes `docs/BUSINESS-SPEC.md` (the user describes the business with numeric examples), `docs/00-CANON.md`, `docs/CAPABILITY-MAP.md` (pre-filled from the plan as undecided candidates), `docs/ACCEPTANCE.md`, `docs/architecture/` (layers, forbidden shortcuts, domain model), `CONTRIBUTING.md`, `bizcity.app.json`, `AGENTS.md`, `CLAUDE.md` and a PR template, and **never overwrites an existing file** (re-running is safe; a kept map returns its rows to merge by hand). In a repo that already has documents, keep one source per slot: map each slot to the existing document in the `bizcity:khung@1` table of `docs/architecture/README.md` before running it, and the command skips those files (`keptAs`). A small fix does not need any of this: reproduce it with a test and fix it. <!-- [2026-12-13 02:40 AM Johnny Chu - Chu Hoàng Anh] BAS-09 --> If it reports `INDEX_STALE`, verify each map row in the vendored source at the pinned tag, not in the library index.
 
 ## 4. Read only what the plan lists
 
@@ -50,6 +50,7 @@ Put the printed URLs in `package.json` exactly as printed (release tarballs; the
 
 ## 6. Build the business part
 
+- **Search the library before writing a reusable function, type, action or component** (money rounding and approval steps included): `node .opensilk/bizcity-platform/tools/library-agent.mjs search "<intent>" --release <pinned core release>`, run from the app folder. It only reads. No match: search once more with a shorter word ("approval", not "manager approves a transfer"), then check the vendored source; "not found" is not proof that the core lacks it. <!-- [2026-12-13 12:27 AM Johnny Chu - Chu Hoàng Anh] LIB-LOOKUP -->
 - Write business logic as a module with `@bizcity/module-sdk`; a module imports only that package.
 - Reuse core identities, documents, actions, permissions and list screens instead of creating your own tables or UI for them.
 - Build `customWork` domains in the user's code. Never patch a vendored source.
