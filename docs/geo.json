@@ -13,7 +13,8 @@
   "intents": [
     "build-business-apps-with-ai",
     "agent-skills",
-    "pick-a-starter-kit"
+    "pick-a-starter-kit",
+    "less-rewriting"
   ],
   "foundations": [
     {
