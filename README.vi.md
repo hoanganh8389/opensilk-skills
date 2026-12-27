@@ -1,4 +1,4 @@
-# OpenSilk Skills
+# Open Backend Skills
 
 [English](README.md) · **Tiếng Việt**
 
@@ -14,7 +14,7 @@
 - **Sở hữu khách hàng** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Sở hữu bán hàng** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Sở hữu số liệu** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Sở hữu công nghệ** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Sở hữu công nghệ** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 **Repo này: Thôi viết lại.**
 
@@ -26,28 +26,28 @@
 >
 > **Agent Less. Build More.** Tại sao phải trả tiền cho AI để giải quyết lại một vấn đề đã được giải quyết?
 >
-> - **Less Rebuilding:** dùng lại nền tảng OpenSilk.
+> - **Less Rebuilding:** dùng lại nền tảng Open Backend.
 > - **Less Rewriting:** dùng lại năng lực đã có trong Open BA.
 > - **Less Rediscovery:** dùng lại tri thức nghiệp vụ qua Silk Thread.
 >
 > **Repo này — Less Rewriting:** skill làm sẵn để agent khỏi nghĩ lại các bước.
 >
-> [Thử AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [Xem benchmark](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
+> [Thử AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [Open Backend](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [Xem benchmark](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
 >
-> **OpenSilk — Framework Neuralese mã nguồn mở tích lũy kinh nghiệm thực tế để AI xây phần mềm doanh nghiệp liên thông kế toán.** Open Neuralese, chuẩn ngữ nghĩa mở giúp agent AI tìm và dùng lại tri thức, năng lực nghiệp vụ, hiện là bản nháp. Sổ đúng. Dữ liệu của mình.
+> **Open Backend — Nền tảng backend mã nguồn mở, tự host được, dẫn dắt bằng kinh nghiệm, cho lập trình viên và AI Agent.** Open Neuralese, chuẩn ngữ nghĩa mở giúp agent AI tìm và dùng lại tri thức, năng lực nghiệp vụ, hiện là bản nháp. Sổ đúng. Dữ liệu của mình.
 <!-- opensilk:value:end -->
 
 <!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 1: mở đầu nói với anh em dev, không chú thích cạnh khẩu hiệu -->
-### Agent skill cho ứng dụng doanh nghiệp: dạy Claude Code, Cursor, Codex và Gemini CLI xây trên OpenSilk thay vì dựng lại hạ tầng.
+### Agent skill cho ứng dụng doanh nghiệp: dạy Claude Code, Cursor, Codex và Gemini CLI xây trên Open Backend thay vì dựng lại hạ tầng.
 
-Anh em nhờ coding agent làm ERP, POS hay CRM thì phần lớn token thường bị đốt để sinh lại khách hàng, hàng hoá, chứng từ, phân quyền và tích hợp. Các skill này cho agent biết OpenSilk đã có gì, cách lập kế hoạch dùng lại, và chỉ viết phần nghiệp vụ riêng của anh em. Anh em vẫn chủ động: skill nào cũng lập kế hoạch trước và hỏi trước khi cài hay sửa gì. Ít file phải sinh và phải đọc hơn: đó là cách các skill hướng tới giảm token Claude Code, tiết kiệm thời gian, để anh em đóng gói app nhanh trên mã của mình. Vibe coding ứng dụng doanh nghiệp đi xa hơn khi agent bắt đầu từ một nền móng thay vì một schema trống.
+Anh em nhờ coding agent làm ERP, POS hay CRM thì phần lớn token thường bị đốt để sinh lại khách hàng, hàng hoá, chứng từ, phân quyền và tích hợp. Các skill này cho agent biết Open Backend đã có gì, cách lập kế hoạch dùng lại, và chỉ viết phần nghiệp vụ riêng của anh em. Anh em vẫn chủ động: skill nào cũng lập kế hoạch trước và hỏi trước khi cài hay sửa gì. Ít file phải sinh và phải đọc hơn: đó là cách các skill hướng tới giảm token Claude Code, tiết kiệm thời gian, để anh em đóng gói app nhanh trên mã của mình. Vibe coding ứng dụng doanh nghiệp đi xa hơn khi agent bắt đầu từ một nền móng thay vì một schema trống.
 
 <!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 2: nỗi đau + Dual Trust, bảng hai trục, trạng thái thật -->
 ## Nỗi đau, và vì sao cần Dual Trust
 
 AI hiện nay có thể tạo ra một ứng dụng bán hàng rất nhanh. Nhưng ứng dụng chạy được chưa chắc đã tính đúng tồn kho, công nợ, giá vốn và lợi nhuận. Một skill chỉ làm agent nhanh hơn sẽ làm chuyện đó tệ hơn; các skill này chỉ agent tới những nền móng xây quanh hai bộ chuẩn:
 
-| Technical Trust — OpenSilk Core | Business Trust — Business Specs + Open-Kế Toán |
+| Technical Trust — Open Backend Core | Business Trust — Business Specs + Open-Kế Toán |
 | --- | --- |
 | Bảo mật | Chuẩn nghiệp vụ |
 | Toàn vẹn dữ liệu | Đúng số liệu tồn kho |
@@ -70,7 +70,7 @@ Mọi phép kiểm đều chạy công khai, anh em xem từng cái trên [Trust
 - Kích hoạt skill: bộ 40 prompt đánh giá và bộ chấm điểm nằm ở [docs/ACTIVATION.md](docs/ACTIVATION.md).
 - Tiết kiệm token: phương pháp và đề bài ở [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks)).
 
-Thời gian ra bản chạy được đầu tiên của luồng chính (kế toán, kho, cầm đồ, thời trang, CRM, một file Excel, một tài liệu nghiệp vụ), làm từ đầu so với làm trên OpenSilk có và không có skill: xem [bảng đầy đủ](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#con-số-được-nói-và-cách-nói). Các mốc thời gian đó, và "90% đã hoàn tất", là mục tiêu thiết kế.
+Thời gian ra bản chạy được đầu tiên của luồng chính (kế toán, kho, cầm đồ, thời trang, CRM, một file Excel, một tài liệu nghiệp vụ), làm từ đầu so với làm trên Open Backend có và không có skill: xem [bảng đầy đủ](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#con-số-được-nói-và-cách-nói). Các mốc thời gian đó, và "90% đã hoàn tất", là mục tiêu thiết kế.
 
 <!-- opensilk:scoreboard:start -->
 ## Tầm nhìn và bảng chỉ số cho ứng dụng doanh nghiệp do AI xây dựng
@@ -93,7 +93,7 @@ Thời gian ra bản chạy được đầu tiên của luồng chính (kế to�
 | AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
 | AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
 
-<sub>Mục tiêu D90 và D365. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng OpenSilk](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<sub>Mục tiêu D90 và D365. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng Open Backend](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
 <!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 4: cài bằng hai lệnh hoặc một lệnh, đã đối chiếu tools/install.mjs và skills.sh -->
@@ -161,7 +161,7 @@ Skill bắt đầu từ thứ anh em đang có, mỗi skill một repo riêng:
 | [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) | anh em chỉ có ảnh chụp phần mềm đang dùng | `npx skills add hoanganh8389/screenshot-to-anything` |
 
 <!-- opensilk:ecosystem:start -->
-## Hệ sinh thái OpenSilk
+## Hệ sinh thái Open Backend
 
 | Repo | Vai trò | Giảm việc gì |
 | --- | --- | --- |
@@ -180,7 +180,7 @@ Skill bắt đầu từ thứ anh em đang có, mỗi skill một repo riêng:
 | [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | Ảnh chụp phần mềm đang thuê → ứng dụng của bạn | Less Rebuilding |
 | [html-to-anything](https://github.com/hoanganh8389/html-to-anything) | Link artifact Claude → trang web nhớ dữ liệu, gửi được bạn bè | Less Rewriting |
 | [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | Ứng dụng bạn đã làm cùng AI → bằng chứng sẵn sàng đưa vào sử dụng | Less Rebuilding |
-| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Skill ra quyết định: chọn đường đơn giản mà an toàn trước, cần mới dùng OpenSilk (thử nghiệm) | — |
+| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Skill ra quyết định: chọn đường đơn giản mà an toàn trước, cần mới dùng Open Backend (thử nghiệm) | — |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Nền móng cho phần mềm liên thông kế toán, phần anh em không phải xây lại (`@bizcity/*`) | Less Rebuilding |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Lõi kế toán (Việt Nam, sổ kép) | Less Rediscovery |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Khung khách hàng (CRM web) | Less Rediscovery |
@@ -235,15 +235,15 @@ Bỏ một SaaS. Làm chủ doanh nghiệp của bạn.
 - **Sở hữu khách hàng** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Sở hữu bán hàng** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Sở hữu số liệu** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Sở hữu công nghệ** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Sở hữu công nghệ** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 Bắt đầu với 90% đã làm sẵn. Hướng tới giảm đến 90% token AI.
 
 Công cụ của chiến dịch: [Clone Everything](https://github.com/hoanganh8389/clone-everything) · [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) · [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) · [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) · [AgentLess](https://github.com/hoanganh8389/agentless-skill).
 
-**[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
+**[Powered by Open Backend](https://github.com/hoanganh8389/open-silk).**
 
-⭐ [Star OpenSilk trên GitHub](https://github.com/hoanganh8389/open-silk) · [Báo lỗi](https://github.com/hoanganh8389/opensilk-skills/issues) — Được xây dựng công khai bởi nhóm OpenSilk.
+⭐ [Star Open Backend trên GitHub](https://github.com/hoanganh8389/open-silk) · [Báo lỗi](https://github.com/hoanganh8389/opensilk-skills/issues) — Được xây dựng công khai bởi nhóm Open Backend.
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
